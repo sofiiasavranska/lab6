@@ -8,20 +8,23 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<IRsaService, RsaService>();
 builder.Services.AddSingleton<IAesService, AesService>();
+builder.Services.AddSingleton<IHashService, HashService>();
 
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
 
+const int SessionExpiredInMinutes = 1;
+
 var rsaKeysStorage = new ConcurrentDictionary<int, RsaKeys>();
-var sessionsStorage = new ConcurrentDictionary<string, AesKey>();
+var sessionsStorage = new ConcurrentDictionary<string, Session>();
 int nextRsaId = 0;
 
 var rsaService = app.Services.GetRequiredService<IRsaService>();
 var aesService = app.Services.GetRequiredService<IAesService>();
+var hashService = app.Services.GetRequiredService<IHashService>();
 
-// При старті сервер генерує 10 пар RSA-ключів
 for (int i = 0; i < 10; i++)
 {
     var id = Interlocked.Increment(ref nextRsaId);
@@ -46,13 +49,10 @@ app.MapPost("/api/crypto-keys/generate/rsa-keys", () =>
 app.MapGet("/api/crypto-keys/rsa-public-key/{id:int}", (int id) =>
 {
     if (!rsaKeysStorage.TryGetValue(id, out var keys))
-    {
         return Results.NotFound(new { error = $"RSA key pair with id={id} not found." });
-    }
 
     return Results.Ok(keys.PublicKey);
 });
-
 
 app.MapGet("/api/crypto-keys/rsa-public-key/random", (HttpContext ctx) =>
 {
@@ -61,6 +61,7 @@ app.MapGet("/api/crypto-keys/rsa-public-key/random", (HttpContext ctx) =>
     ctx.Response.Headers["x-rsa-id"] = randomPair.Key.ToString();
     return Results.Ok(randomPair.Value.PublicKey);
 });
+
 
 app.MapPost("/api/secure/session", (HttpContext ctx, SessionInitRequest req) =>
 {
@@ -74,30 +75,92 @@ app.MapPost("/api/secure/session", (HttpContext ctx, SessionInitRequest req) =>
     var decryptedJson = rsaService.Decrypt(rsaKeys.PrivateKey, req.EncryptedPayload);
     var payload = JsonSerializer.Deserialize<SessionPayload>(decryptedJson);
     if (payload is null || string.IsNullOrWhiteSpace(payload.SessionId) || payload.AesKey is null)
-    {
         return Results.BadRequest(new { error = "Invalid session payload." });
-    }
 
-    sessionsStorage[payload.SessionId] = payload.AesKey;
-    return Results.Ok(new { message = "Session key saved." });
+    var session = new Session
+    {
+        SessionId = payload.SessionId,
+        AesKey = payload.AesKey,
+        ExpiredAt = DateTime.UtcNow.AddMinutes(SessionExpiredInMinutes),
+        IsValid = true
+    };
+
+    sessionsStorage[payload.SessionId] = session;
+    return Results.Ok(new
+    {
+        message = "Session key saved.",
+        expiredAt = session.ExpiredAt
+    });
 });
+
 
 app.MapPost("/api/secure/message", (HttpContext ctx, EncryptedMessageRequest req) =>
 {
     if (!ctx.Request.Headers.TryGetValue("x-session-id", out var sessionId) ||
-        !sessionsStorage.TryGetValue(sessionId.ToString(), out var aesKey))
+        !sessionsStorage.TryGetValue(sessionId.ToString(), out var session))
     {
         return Results.BadRequest(new { error = "Invalid or missing x-session-id header." });
     }
 
-    var plainText = aesService.Decrypt(aesKey, req.EncryptedMessage);
-    var responseText = $"{plainText}. Received: {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
-    var encryptedResponse = aesService.Encrypt(aesKey, responseText);
+    if (session.ExpiredAt < DateTime.UtcNow)
+    {
+        session.IsValid = false;
+        return Results.Json(
+            new { error = "Session expired.", expiredAt = session.ExpiredAt },
+            statusCode: 440
+        );
+    }
 
-    return Results.Ok(new { encryptedMessage = encryptedResponse });
+    if (!ctx.Request.Headers.TryGetValue("x-hash", out var clientHash) ||
+        string.IsNullOrWhiteSpace(clientHash))
+    {
+        return Results.BadRequest(new { error = "Missing x-hash header." });
+    }
+
+    var plainText = aesService.Decrypt(session.AesKey, req.EncryptedMessage);
+
+    if (!hashService.VerifyHash(plainText, clientHash.ToString()))
+    {
+        return Results.BadRequest(new { error = "Data integrity check failed. Hash mismatch." });
+    }
+
+    var responseText = $"{plainText}. Received (UTC): {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}";
+    var encryptedResponse = aesService.Encrypt(session.AesKey, responseText);
+
+    return Results.Ok(new
+    {
+        encryptedMessage = encryptedResponse,
+        hash = hashService.ComputeHash(responseText)
+    });
+});
+
+
+app.MapGet("/api/sessions", () =>
+{
+    var now = DateTime.UtcNow;
+    var result = sessionsStorage.Values.Select(s =>
+    {
+        if (s.ExpiredAt < now) s.IsValid = false;
+        return new
+        {
+            sessionId = s.SessionId,
+            isValid = s.IsValid,
+            expiredAtUtc = s.ExpiredAt
+        };
+    });
+
+    return Results.Ok(result);
 });
 
 app.Run();
+
+public class Session
+{
+    public string SessionId { get; set; } = string.Empty;
+    public Crypto.Shared.AesKey AesKey { get; set; } = new();
+    public DateTime ExpiredAt { get; set; }
+    public bool IsValid { get; set; } = true;
+}
 
 public record SessionInitRequest(string EncryptedPayload);
 public record SessionPayload(string SessionId, Crypto.Shared.AesKey AesKey);

@@ -32,3 +32,4 @@ C:\Users\Fia\Lab6CryptoSystem\Crypto.Server\obj\Debug\net8.0\refint\Crypto.Serve
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Server\obj\Debug\net8.0\Crypto.Server.pdb
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Server\obj\Debug\net8.0\Crypto.Server.genruntimeconfig.cache
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Server\obj\Debug\net8.0\ref\Crypto.Server.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Server\obj\Debug\net8.0\Crypto.Server.sourcelink.json

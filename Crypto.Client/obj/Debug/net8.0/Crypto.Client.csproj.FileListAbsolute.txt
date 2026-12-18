@@ -16,3 +16,4 @@ C:\Users\Fia\Lab6CryptoSystem\Crypto.Client\obj\Debug\net8.0\refint\Crypto.Clien
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Client\obj\Debug\net8.0\Crypto.Client.pdb
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Client\obj\Debug\net8.0\Crypto.Client.genruntimeconfig.cache
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Client\obj\Debug\net8.0\ref\Crypto.Client.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Client\obj\Debug\net8.0\Crypto.Client.sourcelink.json

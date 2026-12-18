@@ -9,3 +9,4 @@ C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.dll
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\refint\Crypto.Shared.dll
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.pdb
 C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\ref\Crypto.Shared.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.sourcelink.json
