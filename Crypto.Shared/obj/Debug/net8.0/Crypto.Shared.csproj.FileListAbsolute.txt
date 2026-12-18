@@ -1,0 +1,11 @@
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\bin\Debug\net8.0\Crypto.Shared.deps.json
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\bin\Debug\net8.0\Crypto.Shared.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\bin\Debug\net8.0\Crypto.Shared.pdb
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.AssemblyInfoInputs.cache
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.AssemblyInfo.cs
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\refint\Crypto.Shared.dll
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\Crypto.Shared.pdb
+C:\Users\Fia\Lab6CryptoSystem\Crypto.Shared\obj\Debug\net8.0\ref\Crypto.Shared.dll

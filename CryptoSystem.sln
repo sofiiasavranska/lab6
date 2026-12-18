@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Crypto.Shared", "Crypto.Shared\Crypto.Shared.csproj", "{D8121DA0-1908-432C-B4E7-D04F665E23B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Crypto.Server", "Crypto.Server\Crypto.Server.csproj", "{655E90CD-6165-4F2D-B5CA-088B855061FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Crypto.Client", "Crypto.Client\Crypto.Client.csproj", "{0D397463-05F2-4F86-8E84-D61B3E508204}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Crypto.Tests", "Crypto.Tests\Crypto.Tests.csproj", "{D9CD66BC-D3A4-4199-A468-5AD1ACB4567D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8121DA0-1908-432C-B4E7-D04F665E23B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8121DA0-1908-432C-B4E7-D04F665E23B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8121DA0-1908-432C-B4E7-D04F665E23B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8121DA0-1908-432C-B4E7-D04F665E23B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{655E90CD-6165-4F2D-B5CA-088B855061FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{655E90CD-6165-4F2D-B5CA-088B855061FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{655E90CD-6165-4F2D-B5CA-088B855061FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{655E90CD-6165-4F2D-B5CA-088B855061FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D397463-05F2-4F86-8E84-D61B3E508204}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D397463-05F2-4F86-8E84-D61B3E508204}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D397463-05F2-4F86-8E84-D61B3E508204}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D397463-05F2-4F86-8E84-D61B3E508204}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D9CD66BC-D3A4-4199-A468-5AD1ACB4567D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9CD66BC-D3A4-4199-A468-5AD1ACB4567D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9CD66BC-D3A4-4199-A468-5AD1ACB4567D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9CD66BC-D3A4-4199-A468-5AD1ACB4567D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

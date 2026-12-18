@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "oLi9vEqbY1ESeKpYS/Le8TBd/EcujInfZIBkocnBgn8=",
+  "Source": "Crypto.Server",
+  "BasePath": "_content/Crypto.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
